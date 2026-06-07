@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabalho de Artes - História do Rock</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+    background:#111;
+}
+
+section{
+    height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding:40px;
+    overflow:hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Fundo Estroboscópico/Alternado (Preto e Branco) pelas seções */
+.s1 { background: #000000; color: #ffffff; }
+.s2 { background: #ffffff; color: #000000; }
+.s3 { background: #000000; color: #ffffff; }
+.s4 { background: #ffffff; color: #000000; }
+.s5 { background: #000000; color: #ffffff; }
+.s6 { background: #111111; color: #ffffff; }
+
+/* Inversão do container de texto nas seções claras para manter leitura */
+.s2 .conteudo, .s4 .conteudo {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+}
+.s2 p, .s4 p { color: #222; }
+
+.conteudo{
+    max-width:800px;
+    background:rgba(0,0,0,0.85);
+    padding:40px;
+    border-radius:15px;
+    position:relative;
+    z-index:2;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+}
+
+/* ANIMAÇÃO DE GIRO 360 GRAUS CONTÍNUO */
+@keyframes girarEstrela {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Símbolo Central da Estrela Invertida com Giro */
+.estrela-fundo {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    z-index: 1;
+    pointer-events: none;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="12,22 15,15 22,15 17,10 19,3 12,7 5,3 7,10 2,15 9,15"/></svg>') no-repeat center;
+    background-size: contain;
+    animation: girarEstrela 12s linear infinite; /* Gira 360° sem parar */
+    transition: color 0.4s ease;
+}
+
+/* Mudança de Cor Absoluta: Branco no fundo Preto, Preto no fundo Branco */
+.s1 .estrela-fundo, .s3 .estrela-fundo, .s5 .estrela-fundo { color: #ffffff; opacity: 0.15; }
+.s2 .estrela-fundo, .s4 .estrela-fundo { color: #000000; opacity: 0.20; }
+.s6 .estrela-fundo { color: #ffffff; opacity: 0.08; }
+
+/* Guitarras Laterais Inclinadas a 4.5 Graus */
+.guitarra-esq,
+.guitarra-dir{
+    position:absolute;
+    width: 160px;
+    height: 160px;
+    opacity:0.25;
+    z-index:1;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 100 100" fill="currentColor"><path d="M12,85 L45,52 C42,45 45,35 52,30 C60,25 72,28 78,34 C84,40 87,52 82,60 C77,67 67,70 60,67 L27,100 Z M65,45 L85,25 M70,50 L90,30"/></svg>') no-repeat center;
+    background-size: contain;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.guitarra-esq { left: 60px; transform: rotate(-4.5deg); }
+.guitarra-dir { right: 60px; transform: rotate(4.5deg); }
+
+section:hover .guitarra-esq { transform: rotate(-4.5deg) scale(1.1); opacity: 0.6; }
+section:hover .guitarra-dir { transform: rotate(4.5deg) scale(1.1); opacity: 0.6; }
+
+.s1 .guitarra-esq, .s1 .guitarra-dir, .s3 .guitarra-esq, .s3 .guitarra-dir, .s5 .guitarra-esq, .s5 .guitarra-dir { color: #ffffff; }
+.s2 .guitarra-esq, .s2 .guitarra-dir, .s4 .guitarra-esq, .s4 .guitarra-dir { color: #000000; }
+
+h1{
+    margin-bottom:20px;
+    font-size:2.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #e63946;
+}
+
+p{
+    font-size:1.35rem;
+    line-height:1.8;
+}
+
+/* Estilos do Clicker */
+.click-btn {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.5);
+    transition: transform 0.1s;
+    margin-top: 20px;
+}
+.click-btn:active { transform: scale(0.95); }
+
+.click-counter {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #bbb;
+}
+
+.final-text {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 20px #e63946, 0 0 40px #000;
+    margin-top: 25px;
+    display: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* Canvas para os Fogos */
+#fireworks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Botão Player Flutuante */
+.audio-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 100;
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, background 0.2s;
+}
+.audio-control:hover { transform: scale(1.05); background: #cf2e3b; }
+
+#youtube-container { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+</style>
+
+</head>
+<body>
+
+<div id="youtube-container">
+    <div id="youtube-player"></div>
+</div>
+
+<button class="audio-control" id="play-btn" onclick="toggleMusic()">
+    <span>🎵</span> LIGAR MÚSICA
+</button>
+
+<section class="s1">
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>1. Surgimento do Rock</h1>
+        <p>O rock surgiu nos Estados Unidos durante a década de 1950. Ele nasceu da mistura de estilos musicais como blues, country, gospel e rhythm and blues. Seu ritmo animado e sua forte presença da guitarra conquistaram rapidamente os jovens da época, tornando-se uma das maiores revoluções da história da música.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section class="s2">
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>2. Primeiros Sucessos</h1>
+        <p>Uma das músicas mais importantes para a popularização do rock foi "Rock Around the Clock". O sucesso foi tão grande que ajudou o gênero a ganhar espaço nas rádios, na televisão e em diversos países. A partir desse momento, o rock começou a se transformar em um fenômeno mundial.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section class="s3">
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>3. Elvis Presley</h1>
+        <p>Elvis Presley ficou conhecido como o Rei do Rock. Seu estilo inovador, sua voz marcante e suas apresentações cheias de energia fizeram dele um dos artistas mais famosos da história da música. Sua influência ajudou o rock a atingir milhões de pessoas ao redor do mundo.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section class="s4">
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>4. Expansão Mundial</h1>
+        <p>Nas décadas de 1960 e 1970 o rock se espalhou pelo mundo. Novas bandas e estilos surgiram, como hard rock, rock progressivo e punk rock. O gênero passou a influenciar não apenas a música, mas também a moda, a cultura e o comportamento de várias gerações.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section class="s5">
+    <div class="estrela-fundo"></div>
+    <div class="guitarra-esq"></div>
+    <div class="conteudo">
+        <h1>5. Legado do Rock</h1>
+        <p>Mesmo após mais de 70 anos de história, o rock continua sendo um dos gêneros musicais mais importantes do mundo. Sua influência pode ser percebida em diversos artistas modernos, provando que sua atitude, rebeldia e paixão continuam vivas no coração de novas gerações de músicos e fãs.</p>
+    </div>
+    <div class="guitarra-dir"></div>
+</section>
+
+<section class="s6">
+    <div class="estrela-fundo"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="conteudo">
+        <h1>6. Final do Trabalho</h1>
+        <div class="click-counter">Cliques para concluir: <span id="clicks-left">10</span></div>
+        <button class="click-btn" id="clicker-button" onclick="doClick()">CLIQUE AQUI</button>
+        <div class="final-text" id="work-text">THAT WAS THE WORK</div>
+    </div>
+</section>
+
+<script>
+// API de Iframe do YouTube
+var tag = document.createElement('script');
+tag.src = "https://youtube.com";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+var player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('youtube-player', {
+        height: '1', width: '1', videoId: 'n4XWyd3Eg6Q',
+        playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'n4XWyd3Eg6Q' }
+    });
+}
+
+var playing = false;
+function toggleMusic() {
+    var btn = document.getElementById('play-btn');
+    if (!player || typeof player.playVideo !== 'function') return;
+    if (!playing) {
+        player.playVideo();
+        btn.innerHTML = "<span>⏸️</span> PAUSAR ROCK";
+        playing = true;
+    } else {
+        player.pauseVideo();
+        btn.innerHTML = "<span>🎵</span> LIGAR MÚSICA";
+        playing = false;
+    }
+}
+
+// Fogos Visuais do Clicker
+var clicks = 10;
+var canvas = document.getElementById('fireworks-canvas');
+var ctx = canvas.getContext('2d');
+var particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+    var x = Math.random() * canvas.width;
+    var y = Math.random() * (canvas.height * 0.6);
+    var colors = ['#e63946', '#ffffff', '#ffb703', '#00f5d4', '#9b5de5'];
